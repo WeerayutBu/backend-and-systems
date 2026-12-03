@@ -18,7 +18,6 @@ Start with 2A: __init__. Stay in this file until the class works.
 Use practice.sh for checks. Stop exercise 01 before starting this app.
 """
 
-import json
 from pathlib import Path
 from uuid import uuid4
 
@@ -56,7 +55,7 @@ repository = TaskRepository(TASKS_FILE)
 # PROVIDED API behavior from 01 — keep validation and responses unchanged.
 @app.get("/")
 def home():
-    return {"message": "Hello, welcome to the task API! on (02-file-storage)"}, OK
+    return {"message": "Hello, welcome to the task API!"}, OK
 
 
 @app.post("/tasks")

@@ -115,6 +115,8 @@ When I explicitly ask you to implement or fix something, make that requested cha
 
 Create each assignment around one main skill. Build on what I already understand and introduce only the supporting concepts needed for that skill.
 
+**Focus on what is new.** State “Already learned” and “New in this assignment” briefly. Refer to previous assignments for familiar concepts, tables, and commands instead of teaching them again. Spend the space on the new skill, its tasks, and its checks. Reuse earlier checks as regression tests when necessary; explain that purpose without repeating the tutorial.
+
 1. **Read the starting point.** Inspect the previous exercise and any supplied assignment. Identify what already works, what I have learned, and what is new. Preserve my earlier code and saved data.
 2. **Define the goal.** Write one concrete sentence: “By the end, I can …”. Explain why the skill is useful and give a small input/output or before/after example.
 3. **Set the scope.** List what I will build, what behavior must stay the same, and what belongs to a later exercise. Do not add authentication, databases, workers, or extra layers unless they support this goal.
@@ -149,7 +151,9 @@ Make it feel like a classroom assignment I work through, not lecture notes or a 
 
 ### Reading order
 
-1. **Background and goal:** one or two sentences explaining the concept and what I will build. Highlight the goal.
+Begin with a concise **What you should know by the end** outline: three to five numbered learning outcomes, phrased as things I can explain or do. These are outcomes, not assumed prerequisites. Organize the assignment sections in the same order and use matching numbers and headings. Each outcome must have a task or explanation, a practical check, and coverage in the final understanding questions. Use separate test labels for command sequences.
+
+1. **Background, goal, and outline:** briefly explain the concept, highlight the goal, and list what I should know by the end before the main lesson.
 2. **Small graph:** show the request flow before the commands. Keep it compact and readable.
 3. **Required tasks:** tell me what to implement, with short hints and clear results. Leave the implementation to me.
 4. **Key meanings:** explain unfamiliar numbers or terms in a concise table.
@@ -170,7 +174,7 @@ References: [flowcharts](https://www.drawio.com/docs/getting-started/basic-flowc
 
 ### Tables and highlights
 
-For an HTTP assignment, include a **Code | Meaning | Example in this assignment** table for the relevant status codes, such as `200`, `201`, `400`, `404`, and `415`. Here, “code” means the HTTP status number, not Python snippets. Explain each in plain language rather than expecting me to know the number.
+When HTTP status codes are first introduced, include a **Code | Meaning | Example in this assignment** table for relevant codes such as `200`, `201`, `400`, `404`, and `415`. Here, “code” means the status number, not Python snippets. In later assignments, refer back to that table and explain only newly introduced codes. Use tables for the new concepts instead of repeating familiar material.
 
 Use bold text and a light highlight sparingly for the goal, important status codes, and the completion criteria. Do not highlight whole paragraphs. Keep the background, labels, and explanations concise.
 
@@ -265,8 +269,10 @@ Deliverables: [assignment.pdf only, or assignment.pdf + starter main.py + practi
 
 Inspect the current files first. Use 01-basic-api/assignment.pdf under
 00-practice as the visual reference, not as a solution to copy.
-Create a concise classroom assignment: brief background, a small left-to-right
-flowchart, required tasks, a table explaining relevant terms/status codes,
+Create a concise classroom assignment: brief background and a numbered
+"What you should know by the end" outline. Follow that order throughout.
+Focus on new skills; reference earlier lessons instead of repeating them.
+Include a small left-to-right flowchart, required tasks, a table explaining new terms,
 one-line test commands, completion criteria, and understanding questions at the end.
 Use a reputable diagram tutorial and include its source link.
 Leave the new learning logic for me to implement. Preserve existing work.

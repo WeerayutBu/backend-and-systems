@@ -1,5 +1,5 @@
 import json
-from zipfile import Path
+from pathlib import Path
 
 # STEP 2A — New code for YOU to implement.
 # A repository owns its path and dictionary. It does not know about HTTP.
