@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # ASSIGNMENT 02 — REGRESSION CHECKS
 # These requests are reused from 01 to prove the refactor preserves behavior.
-# They pass on the PROVIDED baseline too; they do not verify class extraction.
 # Stop exercise 01 first: both apps use port 5000.
-# Run once before editing, then again after connecting the repository.
+# Run these after changes; the repository tests below check storage separately.
 # Copy one command at a time into your terminal. Don't run this whole file.
 # Start in the backend project folder.
 # Test numbers are the order to try requests, not the learning steps in main.py.
@@ -66,10 +65,10 @@ curl -i http://127.0.0.1:5000/tasks -H 'Content-Type: application/json' -d '{}'
 # Without -d, these commands use GET to read data.
 
 
-# NEW CHECK — Only after extraction and writing test_task_repository.py.
-# Stop the server; repository tests run without Flask.
-# Expect your tests to pass. "Ran 0 tests" is not a completed assignment.
-uv run python -m unittest discover -s 00-practice/02-file-storage -p "test_*.py"
+# REPOSITORY TESTS — Check storage without starting Flask.
+# Tests use temporary folders; your saved tasks.json is untouched.
+# Expect: Ran 6 tests, OK.
+uv run python -m unittest discover -s 00-practice/02-file-storage -p "test_*.py" -v
 
 # Finish: inspect main.py. Routes must contain no JSON-file reads or writes.
 # Answer the understanding questions in assignment.pdf.
