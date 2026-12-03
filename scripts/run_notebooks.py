@@ -25,7 +25,10 @@ async def execute(path: Path) -> None:
 
 
 async def main() -> None:
-    paths = sorted(Path().glob("0[1-7]-*/*.ipynb"))
+    root = Path(__file__).resolve().parents[1]
+    paths = sorted(root.glob("0[1-4]-*/[0-9][0-9]-*/*.ipynb"))
+    if not paths:
+        raise RuntimeError("No learning notebooks found in the four learning areas")
     for path in paths:
         await execute(path)
         print(f"PASS {path}")

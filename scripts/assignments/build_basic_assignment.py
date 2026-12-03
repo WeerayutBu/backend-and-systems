@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
 W, H = A4
-output = Path(__file__).resolve().parents[2] / "00-practice-backend/01-basic-api/assignment.pdf"
+output = Path(__file__).resolve().parents[2] / "01-backend-development/practice/01-basic-api/assignment.pdf"
 c = canvas.Canvas(str(output), pagesize=A4)
 c.setPageRotation(0)
 c.setTitle("Assignment 01 — Build a note API")
@@ -185,7 +185,7 @@ def cmd(y, label, line):
     c.drawString(46, y - 29, line)
 
 
-cmd(720, "Terminal 1 — Start; leave running", "uv run python 00-practice-backend/01-basic-api/main.py")
+cmd(720, "Terminal 1 — Start; leave running", "uv run python 01-backend-development/practice/01-basic-api/main.py")
 text(36, 652, "Terminal 2 — Test the requests below", 12, True)
 cmd(619, "1. Home → 200", "curl -i http://127.0.0.1:5000/")
 cmd(

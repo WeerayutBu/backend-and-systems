@@ -11,7 +11,7 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "00-practice-backend/02-file-storage/assignment.pdf"
+OUTPUT = ROOT / "01-backend-development/practice/02-file-storage/assignment.pdf"
 c = canvas.Canvas(str(OUTPUT), pagesize=A4)
 c.setTitle("Assignment 02: Extract file storage")
 
@@ -234,7 +234,7 @@ text(313, "Hint: use unittest.mock.patch to simulate the replacement failure.", 
 command(
     285,
     "After writing the tests: run from the repository root.",
-    'uv run python -m unittest discover -s 00-practice-backend/02-file-storage -p "test_*.py"',
+    'uv run python -m unittest discover -s 01-backend-development/practice/02-file-storage -p "test_*.py"',
 )
 text(224, "Final regression check", 12, True)
 text(205, "Run the copied exercise 01 worksheet against this exercise; keep the same results.", 10)

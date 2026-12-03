@@ -1,140 +1,161 @@
 # Backend Development & System Design
 
-Learn backend development and system design through hands-on Python projects, component implementation, architecture diagrams, and testing.
+Learn to **implement components**, **design their interactions**, and **operate applications reliably**. Topics live in four learning areas; assignments stay inside their area.
 
-## Learning tracks
+## Outline
 
-**Backend development — implement each component.** Build controllers and APIs, services, entities and data models, repositories, and database adapters. Practice testing throughout; add authentication, configuration, background workers, messaging integration, and observability as you progress.
+1. [Repository structure](#repository-structure)
+2. [Assignments](#assignments)
+3. [Setup and checks](#setup-and-checks)
+4. [Topics and code](#topics-and-code)
+5. [Project implementation](#project-implementation)
+6. [Planned lessons](#planned-lessons)
+7. [Organization and sources](#organization-and-sources)
 
-**System design — decide how components work together.** Define component boundaries, data flow, communication through function calls, HTTP or queues, and storage ownership. Extend these foundations with concurrency, retries, duplicate handling, crash recovery, scaling, and deployment topology.
+## Repository structure
 
-Practice is split into [backend development](00-practice-backend/) and [system design](01-practice-system-design/), with a shared [learning guide](intent.md). The current API, file-storage, and Redis exercises are in the backend track; design exercises will be added separately.
+```text
+01-backend-development/
+├── 01-python/
+├── 02-http-api/
+├── 03-storage/
+├── 04-testing/
+├── 05-concurrency/
+└── practice/
+    ├── 01-basic-api/
+    ├── 02-file-storage/
+    └── 03-redis/
+02-software-architecture/
+├── 01-clean-architecture/
+└── practice/                  # No assignments yet
+03-distributed-systems/
+├── 01-caching/
+├── 02-messaging/
+└── 03-failure-recovery/
+04-production-engineering/
+├── 01-twelve-factor/
+└── 02-observability/
+90-projects/
+scripts/
+intent.md
+README.md
+```
 
-## Folder order
+**Topic folders explain; `practice/` folders contain assignments; projects combine areas.** Add each area's practice folder when its first assignment is ready. Number topics and assignments independently within their area, and keep existing numbers stable.
 
-Keep folders at the root: **00–09** for practice tracks, **10–79** for learning topics, and **90–99** for projects. Number topics in steps of 10 to leave room for new ones. Number assignments consecutively within each practice track. Follow the topics below in order and apply them in practice and projects.
+Use the [assignment guide](intent.md) when creating or reviewing exercises. Keep each explanation in one place and link to it from related topics.
 
-## Projects
+## Assignments
 
-Each project combines the most important techniques from the topics below.
+Follow these in order. Read the brief, open the code, then copy commands from `practice.sh` one line at a time.
 
-1. **[REST API](98-project-rest-api/)** — Task CRUD, validation, authentication, PostgreSQL transactions, logging, and integration tests.
-2. **[LLM API](99-project-llm-api/)** — Direct chat, queued jobs, Redis, concurrent workers, caching, retries, and provider calls.
+| Assignment | Brief | Code | Checks |
+| --- | --- | --- | --- |
+| **01 Basic API** | [Assignment](01-backend-development/practice/01-basic-api/assignment.pdf) | [main.py](01-backend-development/practice/01-basic-api/main.py) | [Commands](01-backend-development/practice/01-basic-api/practice.sh) |
+| **02 File storage** | [Assignment](01-backend-development/practice/02-file-storage/assignment.pdf) | [API](01-backend-development/practice/02-file-storage/main.py) · [Repository](01-backend-development/practice/02-file-storage/task_repository.py) | [Tests](01-backend-development/practice/02-file-storage/test_task_repository.py) · [Commands](01-backend-development/practice/02-file-storage/practice.sh) |
+| **03 Redis — starter** | [Assignment](01-backend-development/practice/03-redis/assignment.pdf) | [main.py](01-backend-development/practice/03-redis/main.py) | [Commands](01-backend-development/practice/03-redis/practice.sh) |
 
-**Guide:** [Clean Architecture](clean-architecture.md) — understand routes, use cases, protocols, adapters, and dependency wiring in both projects.
+Redis repository methods still need implementation. The other areas do not yet have assignments. Implementation work produces code and tests; design work produces diagrams, decisions, and normal/failure walkthroughs.
 
-## Setup
+## Setup and checks
 
-Requires Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/). Run from the repository root:
 
 ```bash
 make sync
 make kernel
+make test
+uv run python -m unittest discover -s 01-backend-development/practice/02-file-storage -p 'test_*.py'
 ```
 
-Open a notebook and select **Python (backend-learning)**. Run all notebooks with `make test`.
+Select **Python (backend-learning)** in notebooks. `make test` executes topic notebooks; the unittest command checks the file-storage assignment.
 
-Each notebook starts with a small example, ends with a production-shaped version, and links to its real project implementation where applicable.
+**Optional broker lab:** run `make brokers-up`, follow the Kafka or RabbitMQ durability cells, then run `make brokers-down`. `make brokers-reset` deletes broker data.
 
-## Topics
+## Topics and code
 
-### 10 — Python engineering
+Each notebook is listed once under its primary learning area. These are existing examples, not a claim that every related assignment is complete. System design spans the four areas.
 
-**Objective:** Write clear Python and separate business logic from implementation details.
+### 01 — Backend development
 
-- [Basic Python](10-python/basic-python.ipynb) — types, exceptions, data classes, protocols, dependency management, and project structure.
+| Topic | Existing lessons |
+| --- | --- |
+| Python | [Basic Python](01-backend-development/01-python/basic-python.ipynb) |
+| HTTP APIs | [HTTP](01-backend-development/02-http-api/http.ipynb) · [REST](01-backend-development/02-http-api/rest.ipynb) · [Validation](01-backend-development/02-http-api/validation.ipynb) · [Authentication](01-backend-development/02-http-api/auth.ipynb) · [Dependency injection](01-backend-development/02-http-api/di.ipynb) · [API errors](01-backend-development/02-http-api/api-errors.ipynb) · [Modular API](01-backend-development/02-http-api/modular-api.ipynb) |
+| Storage | [SQL](01-backend-development/03-storage/sql.ipynb) · [Schema](01-backend-development/03-storage/schema.ipynb) · [Transactions](01-backend-development/03-storage/transactions.ipynb) · [Indexes](01-backend-development/03-storage/indexes.ipynb) · [Migrations](01-backend-development/03-storage/migrations.ipynb) · [ORM](01-backend-development/03-storage/orm.ipynb) |
+| Testing | [Unit tests](01-backend-development/04-testing/unit-test.ipynb) · [Integration tests](01-backend-development/04-testing/integration-test.ipynb) · [Mocking](01-backend-development/04-testing/mocking.ipynb) · [Fixtures](01-backend-development/04-testing/fixtures.ipynb) |
+| Concurrency | [Async and await](01-backend-development/05-concurrency/async-await.ipynb) · [Tasks](01-backend-development/05-concurrency/tasks.ipynb) · [Threads](01-backend-development/05-concurrency/threads.ipynb) · [Processes](01-backend-development/05-concurrency/processes.ipynb) · [Race conditions](01-backend-development/05-concurrency/race.ipynb) · [Timeouts](01-backend-development/05-concurrency/timeouts.ipynb) · [Local worker pools](01-backend-development/05-concurrency/workers.ipynb) |
 
-### 20 — HTTP APIs
+### 02 — Software architecture
 
-**Objective:** Build predictable APIs with clear inputs, outputs, errors, and module boundaries.
+| Topic | Existing lessons |
+| --- | --- |
+| Clean Architecture | [Clean Architecture](02-software-architecture/01-clean-architecture/clean-architecture.md) |
 
-- [HTTP](20-http-api/http.ipynb) — methods, status codes, headers, and responses.
-- [REST](20-http-api/rest.ipynb) — resource-oriented routes and CRUD behavior.
-- [Validation](20-http-api/validation.ipynb) — normalization, field limits, and total request limits.
-- [Authentication](20-http-api/auth.ipynb) — Argon2, worker-thread hashing, JWTs, and API keys.
-- [Dependency injection](20-http-api/di.ipynb) — replaceable dependencies.
-- [API errors](20-http-api/api-errors.ipynb) — centralized domain-to-HTTP error mapping.
-- [Modular API](20-http-api/modular-api.ipynb) — router, service, repository, and app factory.
+### 03 — Distributed systems
 
-### 30 — Databases
+| Topic | Existing lessons |
+| --- | --- |
+| Caching | [Cache aside](03-distributed-systems/01-caching/cache.ipynb) · [Redis](03-distributed-systems/01-caching/redis.ipynb) · [Invalidation](03-distributed-systems/01-caching/invalidation.ipynb) |
+| Messaging | [Queue](03-distributed-systems/02-messaging/queue.ipynb) · [Kafka](03-distributed-systems/02-messaging/kafka.ipynb) · [RabbitMQ](03-distributed-systems/02-messaging/rabbitmq.ipynb) |
+| Failure recovery | [Retries](03-distributed-systems/03-failure-recovery/retries.ipynb) · [Idempotency](03-distributed-systems/03-failure-recovery/idempotency.ipynb) |
 
-**Objective:** Store and query data safely without coupling business logic to persistence details.
+### 04 — Production engineering
 
-- [SQL](30-database/sql.ipynb) — parameters, joins, and read repositories.
-- [Schema](30-database/schema.ipynb) — constraints, relationships, and ownership.
-- [Transactions](30-database/transactions.ipynb) — request-scoped commit and rollback.
-- [Indexes](30-database/indexes.ipynb) — composite indexes and query plans.
-- [Migrations](30-database/migrations.ipynb) — versioned schema changes.
-- [ORM](30-database/orm.ipynb) — SQLAlchemy models, sessions, and repositories.
+| Topic | Existing lessons |
+| --- | --- |
+| Twelve-Factor App | [Codebase](04-production-engineering/01-twelve-factor/codebase.ipynb) · [Dependencies](04-production-engineering/01-twelve-factor/dependencies.ipynb) · [Config](04-production-engineering/01-twelve-factor/config.ipynb) · [Build, release, run](04-production-engineering/01-twelve-factor/release.ipynb) · [Processes](04-production-engineering/01-twelve-factor/processes.ipynb) · [Port binding](04-production-engineering/01-twelve-factor/port.ipynb) · [Concurrency](04-production-engineering/01-twelve-factor/concurrency.ipynb) · [Disposability](04-production-engineering/01-twelve-factor/disposability.ipynb) · [Dev/prod parity](04-production-engineering/01-twelve-factor/parity.ipynb) |
+| Observability | [Logging](04-production-engineering/02-observability/logging.ipynb) · [Metrics](04-production-engineering/02-observability/metrics.ipynb) · [Health checks](04-production-engineering/02-observability/health.ipynb) |
 
-### 40 — Async and concurrency
+**Twelve-Factor cross-references:** see the [factor index](04-production-engineering/01-twelve-factor/README.md) for backing services, logs, and admin processes.
 
-**Objective:** Run independent work concurrently while controlling blocking, time, and shared state.
+## Project implementation
 
-- [Async and await](40-async/async-await.ipynb) — concurrent I/O through async interfaces.
-- [Tasks](40-async/tasks.ipynb) — task creation and structured concurrency.
-- [Threads](40-async/threads.ipynb) — wrapping blocking I/O with `to_thread`.
-- [Processes](40-async/processes.ipynb) — isolated CPU work through subprocesses.
-- [Race conditions](40-async/race.ipynb) — locks and small critical sections.
-- [Timeouts](40-async/timeouts.ipynb) — bounded calls and domain-specific failures.
+The [REST API project](90-projects/01-rest-api/) combines the lessons. Follow a request through these files:
 
-### 50 — Caching and background jobs
+| Responsibility | Implementation |
+| --- | --- |
+| Controllers and request/response models | [Routes](90-projects/01-rest-api/app/interface/tasks.py) · [Schemas](90-projects/01-rest-api/app/interface/schemas.py) |
+| Business logic | [Services](90-projects/01-rest-api/app/application/services.py) |
+| Domain data | [Entities](90-projects/01-rest-api/app/domain/entities.py) |
+| Repository interfaces | [Ports](90-projects/01-rest-api/app/application/ports.py) |
+| Database adapters and ownership queries | [Repositories](90-projects/01-rest-api/app/infrastructure/repositories.py) |
+| Dependency wiring | [Application entry point](90-projects/01-rest-api/app/main.py) |
+| Verification | [Tests](90-projects/01-rest-api/tests/) |
 
-**Objective:** Reduce repeated work and process jobs safely with bounded concurrency.
+**Planned project:** a background-job API for report generation, combining queues, workers, caching, retries, and deployment.
 
-- [Cache aside](50-cache-jobs/cache.ipynb) — namespaced keys and cache failure fallback.
-- [Redis](50-cache-jobs/redis.ipynb) — serialization, expiration, deletion, and connection lifecycle.
-- [Invalidation](50-cache-jobs/invalidation.ipynb) — removing stale cached data after writes.
-- [Queue](50-cache-jobs/queue.ipynb) — job states from enqueue to completion.
-- [Kafka](50-cache-jobs/kafka.ipynb) — idempotent publishing, partition keys, manual offsets, and dead letters.
-- [RabbitMQ](50-cache-jobs/rabbitmq.ipynb) — durable topology, publisher confirms, prefetch, acknowledgements, and dead letters.
-- [Retries](50-cache-jobs/retries.ipynb) — retryable errors and exponential backoff.
-- [Idempotency](50-cache-jobs/idempotency.ipynb) — preventing duplicate side effects.
-- [Workers](50-cache-jobs/workers.ipynb) — bounded worker pools and clean shutdown.
+## Planned lessons
 
-**Durability lab:** Run `make brokers-up`, follow the optional publish/recreate/consume cells in the Kafka or RabbitMQ notebook, then run `make brokers-down`. `make brokers-reset` deletes the saved messages.
+These are gaps in dedicated teaching material, not necessarily absent code. Add folders when lessons are ready.
 
-### 60 — Reliability and testing
+| Area | Coverage to develop |
+| --- | --- |
+| **Backend** | Data models and service logic; authorization and ownership; pagination/filtering; API versioning; connection pooling; query performance. Services, entities, ownership checks, and pagination already have REST project examples above. |
+| **Architecture** | SOLID, design patterns, Hexagonal Architecture, DDD, units of work, monolith vs microservices, requirements and quality attributes, architecture decision records, and schema/API evolution. |
+| **Distributed systems** | Event-driven architecture, replication, partitioning, consistency, networking fundamentals, load balancing, circuit breakers, and backpressure. Expand ordering/delivery guarantees beyond the existing Kafka and RabbitMQ examples. |
+| **Production** | Docker, CI/CD, Kubernetes, SLOs, alerting, incident response, secrets/TLS, tracing, load testing, backups and restore testing, and rollback. Build on the existing configuration and release notebooks. |
 
-**Objective:** Make service behavior observable and verify it at the right boundaries.
+**Priorities:** data models/services → authorization → query performance/pagination → Docker/configuration → networking → restore/rollback. Continue testing throughout.
 
-- [Logging](60-reliability-testing/logging.ipynb) — structured events with request context.
-- [Metrics](60-reliability-testing/metrics.ipynb) — counters, durations, and instrumentation boundaries.
-- [Health checks](60-reliability-testing/health.ipynb) — separate liveness and readiness.
-- [Unit tests](60-reliability-testing/unit-test.ipynb) — fast business tests with in-memory fakes.
-- [Integration tests](60-reliability-testing/integration-test.ipynb) — testing HTTP, validation, and storage together.
-- [Mocking](60-reliability-testing/mocking.ipynb) — replacing and verifying external dependencies.
-- [Fixtures](60-reliability-testing/fixtures.ipynb) — reusable setup with fresh state.
+**Target for architecture, distributed systems, and production: levels 3–4.** Level 3 means independently building and explaining a bounded project; level 4 adds failure handling and tradeoffs supported by tests or measurements.
 
-### 70 — Twelve-Factor App
+## Organization and sources
 
-**Objective:** Apply the [Twelve-Factor App](https://12factor.net/) principles so a service is reproducible, portable, scalable, and easier to operate.
+This layout adapts the sources below to a small learning repository. The folder names and numbers are our navigation choices; the books do not prescribe this exact structure.
 
-A service moves from versioned source to a configured release, then runs as replaceable processes connected to external state and logs. Administrative commands use the same release.
+| Learning area | Source | How it guides placement |
+| --- | --- | --- |
+| **Backend development** | [Python: asyncio](https://docs.python.org/3.12/library/asyncio.html) and [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html) | Keep application implementation, storage access, tests, and local concurrency together. |
+| **Software architecture** | [Architecture Patterns with Python: Repository Pattern](https://www.cosmicpython.com/book/chapter_02_repository.html) | Study domain models, service layers, repositories, ports, and dependency direction as design decisions. Link to their backend implementations. |
+| **Distributed systems** | [Designing Data-Intensive Applications](https://dataintensive.net/) and [Architecture Patterns with Python](https://www.cosmicpython.com/book/preface.html) | Study data-system tradeoffs and communication across services: caching, messaging, and failure recovery. |
+| **Production engineering** | [Google SRE book](https://sre.google/sre-book/table-of-contents/) and [The Twelve-Factor App](https://12factor.net/) | Group configuration, release, deployment, monitoring, and operational reliability. |
 
-```mermaid
-flowchart LR
-    Source["1 Codebase<br/>2 Dependencies"] --> Release["3 Config<br/>5 Build, release, run<br/>10 Dev/prod parity"]
-    Release --> Processes["6 Processes<br/>7 Port binding<br/>8 Concurrency<br/>9 Disposability"]
-    Processes --> Services["4 Backing services<br/>Database · cache · queue"]
-    Processes --> Logs["11 Logs"]
-    Release --> Admin["12 Admin processes"]
-    Admin --> Services
-```
+**Placement rules:** choose the lesson's main learning outcome, then link from other areas where relevant.
 
-The arrows show deployment relationships, not an official implementation order.
+- **Local concurrency vs distributed processing:** async tasks, threads, processes, locks, and local worker pools belong in backend. Brokers, delivery guarantees, and coordination across services belong in distributed systems.
+- **Storage implementation vs storage design:** SQL, ORM, and repository exercises belong in backend. Replication, partitioning, and consistency tradeoffs belong in distributed systems when those lessons are added.
+- **Patterns vs framework usage:** general dependency inversion and service boundaries belong in architecture. FastAPI dependency injection and route wiring remain backend examples.
+- **Application recovery vs operations:** retries and duplicate handling live with failure recovery. Alerting, incident response, and service-level objectives belong in production.
 
-1. [Codebase](70-twelve-factor/codebase.ipynb)
-2. [Dependencies](70-twelve-factor/dependencies.ipynb)
-3. [Config](70-twelve-factor/config.ipynb)
-4. Backing services — [Redis](50-cache-jobs/redis.ipynb) · [Queue](50-cache-jobs/queue.ipynb)
-5. [Build, release, run](70-twelve-factor/release.ipynb)
-6. [Processes](70-twelve-factor/processes.ipynb)
-7. [Port binding](70-twelve-factor/port.ipynb)
-8. [Concurrency](70-twelve-factor/concurrency.ipynb)
-9. [Disposability](70-twelve-factor/disposability.ipynb)
-10. [Dev/prod parity](70-twelve-factor/parity.ipynb)
-11. [Logs](60-reliability-testing/logging.ipynb)
-12. [Admin processes](30-database/migrations.ipynb)
-
-[Open the concise Twelve-Factor index](70-twelve-factor/).
+Some distributed-systems notebooks use in-memory examples to introduce a concept. These are teaching models: an in-memory idempotency store, for example, does not coordinate multiple application instances or survive a restart.

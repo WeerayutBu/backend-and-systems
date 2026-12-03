@@ -30,28 +30,34 @@ Explain what each file does before explaining the code. I should usually need on
 
 ## 2. Repository structure
 
-Keep practice tracks, learning topics, and projects directly at the repository root. Use **00–09** for practice tracks, **10–79** for topics in steps of 10, and **90–99** for projects. Keep supporting files and `scripts/` unnumbered. Use `README.md` as the learning roadmap.
+Organize the repository by learning area: `01-backend-development`, `02-software-architecture`, `03-distributed-systems`, and `04-production-engineering`. Keep combined applications under `90-projects`. Each area owns numbered topic folders and a `practice/` folder for its assignments. Add folders when material exists. Use `README.md` as the learning roadmap and link to shared explanations instead of duplicating them.
 
 ```text
 backend-system-design/
 ├── intent.md
-├── 00-practice-backend/
+├── 01-backend-development/practice/
 │   ├── 01-basic-api/
 │   ├── 02-file-storage/
 │   └── 03-redis/
-└── 01-practice-system-design/
+└── 02-software-architecture/practice/
     └── (future design assignments)
 ```
 
 The current exercises belong to backend development; the system-design track starts empty. This tree is an example, not a live inventory. Inspect the current folders before creating or changing an assignment. Add implementation files as I work through it; do not create a finished solution in advance.
 
-- Choose a track first: `00-practice-backend` for implementing components; `01-practice-system-design` for deciding how components work together.
-- Number assignments independently within each track. Give each assignment its own numbered folder: `01-basic-api`, `02-file-storage`, and so on.
+- Choose the learning area first: backend for component implementation, architecture for code boundaries, distributed systems for communication and recovery, or production for operation and deployment. Put the assignment in that area’s `practice/` folder.
+- Number assignments independently within each area’s practice folder. Give each assignment its own numbered folder: `01-basic-api`, `02-file-storage`, and so on.
 - Use lowercase names with hyphens for folders and underscores for Python files.
 - Use `main.py` as the entry point, without a leading dot.
 - Keep each exercise independently runnable and preserve earlier exercises for reference.
 - Use the repository's existing `pyproject.toml` and `uv` environment unless an exercise needs something different.
 - Update commands and references whenever a file or folder is renamed.
+
+### Placing new material
+
+Follow the [organization rules and sources](README.md#organization-and-sources). Choose the primary learning outcome: implementation and local concurrency in backend; dependency boundaries in architecture; communication, data consistency, and recovery across services in distributed systems; deployment and operation in production. Keep one home per lesson and cross-link related material.
+
+Use the sources as guidance, not as a required folder template. Preserve existing assignment numbers and add folders when content is ready. Clearly label in-memory examples and the limits they have across processes or restarts.
 
 ## 3. Assignment names and layout
 
@@ -59,14 +65,14 @@ The current exercises belong to backend development; the system-design track sta
 
 Use `NN-topic-name`: a two-digit learning order followed by a short topic in lowercase, separated by hyphens. For example: `01-basic-api`, `02-file-storage`, `03-input-validation`.
 
-Choose the next unused number within the selected track for a new assignment. Keep existing numbers stable; do not rename older assignments just to insert a topic. The folder identifies the exercise, so do not repeat its number in filenames: use `main.py`, not `01-main.py` or `.main.py`.
+Choose the next unused number within the selected area’s practice folder for a new assignment. Keep existing numbers stable; do not rename older assignments just to insert a topic. The folder identifies the exercise, so do not repeat its number in filenames: use `main.py`, not `01-main.py` or `.main.py`.
 
 ### Default layout
 
 For backend development, start an implementation with only these two files:
 
 ```text
-00-practice-backend/NN-topic-name/
+01-backend-development/practice/NN-topic-name/
 ├── main.py          # Outline, assignment comments, and exercise code
 └── practice.sh      # Commands to run manually, one at a time
 ```
@@ -76,7 +82,7 @@ Keep setup and related functions in `main.py`. Use comments and blank lines to s
 ### System-design layout
 
 ```text
-01-practice-system-design/NN-topic-name/
+02-software-architecture/practice/NN-topic-name/
 ├── assignment.pdf   # Design problem, constraints, tasks, and questions
 └── design.md        # Learner's decisions, diagrams, and tradeoffs
 ```
@@ -110,7 +116,7 @@ For additional Python modules, use short, descriptive `snake_case` names such as
 - Keep `intent.md` once at the repository root; do not copy it into every assignment.
 - Reuse the backend repository's dependency configuration. Do not create a separate environment or dependency file in every exercise by default.
 - Keep exercises independent. Do not import code from a previous numbered exercise; if prerequisite code is reused, copy only what is needed and explain what is already provided.
-- Use the actual folder path in commands, for example `uv run python 00-practice-backend/01-basic-api/main.py`. Update references after a rename and do not leave duplicate implementations under old names.
+- Use the actual folder path in commands, for example `uv run python 01-backend-development/practice/01-basic-api/main.py`. Update references after a rename and do not leave duplicate implementations under old names.
 
 The normal reading path is **`main.py` → `practice.sh` → inspect generated data if needed**. Explain any additional file before asking me to switch to it.
 
@@ -163,7 +169,7 @@ For example, a storage assignment might aim to preserve notes after a restart. I
 
 ## 6. Designing the assignment PDF
 
-Make it feel like a classroom assignment I work through, not lecture notes or a finished solution. Use `00-practice-backend/01-basic-api/assignment.pdf` as the current visual reference. Keep a small assignment around two pages, without shrinking text to force it to fit.
+Make it feel like a classroom assignment I work through, not lecture notes or a finished solution. Use `01-backend-development/practice/01-basic-api/assignment.pdf` as the current visual reference. Keep a small assignment around two pages, without shrinking text to force it to fit.
 
 ### Reading order
 
@@ -279,12 +285,12 @@ This file is the reusable specification; a new agent should not need the previou
 Read intent.md and follow it.
 
 Topic: [what I want to learn]
-Track: [00-practice-backend or 01-practice-system-design]
+Track: [01-backend-development/practice or 02-software-architecture/practice]
 Starting point: [previous exercise folder, or beginner]
 Destination: [assignment folder, or choose the next unused number]
 Deliverables: [assignment.pdf only, backend starter files, or design.md scaffold]
 
-Inspect the current files first. Use 00-practice-backend/01-basic-api/assignment.pdf
+Inspect the current files first. Use 01-backend-development/practice/01-basic-api/assignment.pdf
 as the visual reference, not as a solution to copy.
 Create a concise classroom assignment: brief background and a numbered
 "What you should know by the end" outline. Follow that order throughout.
@@ -300,7 +306,7 @@ Check the PDF layout and commands, then tell me the first task to try.
 ### What the new agent must check
 
 - Read this guide, inspect the destination, and review the previous exercise if provided. Do not assume old paths or completion status are current.
-- Read and visually inspect `00-practice-backend/01-basic-api/assignment.pdf` when available. The written requirements in this guide are sufficient to recreate the style if the reference is missing; exact typography is not required.
+- Read and visually inspect `01-backend-development/practice/01-basic-api/assignment.pdf` when available. The written requirements in this guide are sufficient to recreate the style if the reference is missing; exact typography is not required.
 - Use only repository files and stated requirements as context. Do not depend on previous chat history, old editor tabs, or temporary generation scripts from another session.
 - Ask only for missing information that affects the assignment, such as an unspecified topic. Use the established defaults for routine layout and naming choices.
 - Check the result against sections 5–10. Report actual checks and unfinished learner tasks without claiming those tasks already work.

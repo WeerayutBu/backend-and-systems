@@ -9,7 +9,7 @@ from reportlab.pdfgen import canvas
 from reportlab.platypus import Paragraph, Table, TableStyle
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "00-practice-backend/03-redis/assignment.pdf"
+OUTPUT = ROOT / "01-backend-development/practice/03-redis/assignment.pdf"
 c = canvas.Canvas(str(OUTPUT), pagesize=A4)
 c.setTitle("Assignment 03: Redis basics")
 
