@@ -1,6 +1,14 @@
-# Backend
+# Backend Development & System Design
 
-Learn practical backend engineering through small notebooks and complete FastAPI projects.
+Learn backend development and system design through hands-on Python projects, component implementation, architecture diagrams, and testing.
+
+## Learning tracks
+
+**Backend development — implement each component.** Build controllers and APIs, services, entities and data models, repositories, and database adapters. Practice testing throughout; add authentication, configuration, background workers, messaging integration, and observability as you progress.
+
+**System design — decide how components work together.** Define component boundaries, data flow, communication through function calls, HTTP or queues, and storage ownership. Extend these foundations with concurrency, retries, duplicate handling, crash recovery, scaling, and deployment topology.
+
+Start with the [practice assignments](00-practice/) and their [learning guide](00-practice/intent.md). Each exercise connects an implementation skill to its architectural role.
 
 ## Projects
 
