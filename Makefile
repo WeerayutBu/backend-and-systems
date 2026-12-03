@@ -1,5 +1,5 @@
 UV ?= uv
-BROKER_COMPOSE := docker compose -f 05-cache-jobs/compose.yml
+BROKER_COMPOSE := docker compose -f 50-cache-jobs/compose.yml
 
 .PHONY: help sync kernel test lint check brokers-up brokers-recreate brokers-down brokers-reset brokers-status
 
